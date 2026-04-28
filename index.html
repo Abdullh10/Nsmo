@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>أولمبياد الكيمياء - أسئلة تحليلية متقدمة (القوى بين الجزيئية والمحاليل)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(145deg, #e9f5f9 0%, #d4e4ec 100%);
+            font-family: 'Segoe UI', 'Tahoma', 'Cairo', 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #022b3a;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.4rem;
+            background: #1f7a8c;
+            background: linear-gradient(135deg, #0b525b, #1e6f5c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 0.5rem;
+        }
+        .sub {
+            text-align: center;
+            color: #166d7a;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #2c7a6e;
+            display: inline-block;
+            width: auto;
+            margin-right: auto;
+            margin-left: auto;
+            padding-bottom: 8px;
+            font-weight: 600;
+        }
+        .questions-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .card {
+            background: rgba(255,255,255,0.94);
+            backdrop-filter: blur(1px);
+            border-radius: 38px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+            padding: 1.5rem 2rem;
+            transition: transform 0.2s;
+            border-right: 8px solid #2c7a6e;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+        }
+        .question-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0a4b5c;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .question-title span {
+            background: #1f7a8c;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 1.2rem;
+        }
+        .question-text {
+            font-size: 1.12rem;
+            line-height: 1.55;
+            margin-bottom: 1.2rem;
+            background: #f6fafe;
+            padding: 12px 20px;
+            border-radius: 28px;
+            color: #014753;
+            font-weight: 500;
+        }
+        .figure {
+            background: #f9f6ef;
+            border-radius: 32px;
+            padding: 15px;
+            margin: 18px 0;
+            text-align: center;
+            border: 1px solid #cfe3e8;
+            box-shadow: inset 0 0 0 1px #ffffff80, 0 6px 12px rgba(0,0,0,0.05);
+        }
+        canvas, svg {
+            max-width: 100%;
+            background: #fffef7;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin: 1.5rem 0 1rem;
+            justify-content: flex-start;
+        }
+        .option-btn {
+            background: #eef4f8;
+            border: 2px solid #bdd3df;
+            padding: 10px 22px;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #1b5a66;
+            font-family: inherit;
+            flex: 0 1 auto;
+        }
+        .option-btn:hover {
+            background: #cfe6ef;
+            border-color: #2c7a6e;
+            transform: scale(0.97);
+        }
+        .selected-correct {
+            background: #b7e4c7;
+            border-color: #2b6e3c;
+            color: #135c2a;
+            box-shadow: 0 0 0 2px #2b6e3c40;
+        }
+        .selected-wrong {
+            background: #f9cfcd;
+            border-color: #b83b2e;
+            color: #861f12;
+            text-decoration: line-through;
+        }
+        .feedback {
+            margin-top: 12px;
+            padding: 12px 20px;
+            border-radius: 28px;
+            background: #ecf7f0;
+            color: #085e44;
+            font-size: 0.95rem;
+            border-right: 6px solid #2c7a6e;
+            transition: 0.2s;
+        }
+        .feedback.correct-fb {
+            background: #deefe8;
+            border-right-color: #2b9348;
+        }
+        .feedback.wrong-fb {
+            background: #ffe5e3;
+            border-right-color: #d62828;
+            color: #9d2a1f;
+        }
+        hr {
+            margin: 20px 0 0;
+            border: 1px solid #c6dee6;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.85rem;
+            color: #226b6b;
+        }
+        @media (max-width: 750px) {
+            .card {
+                padding: 1.2rem;
+            }
+            .options {
+                gap: 0.7rem;
+            }
+            .option-btn {
+                padding: 6px 14px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🏆 أولمبياد الكيمياء التحليلي 🧪</h1>
+    <div style="text-align:center;"><div class="sub">أسئلة قصصية متقدمة – القوى بين الجزيئية، المحاليل، الخواص الجامعة</div></div>
+    <div class="questions-grid" id="quiz-area"></div>
+    <footer>تغذية راجعة فورية لكل سؤال — إجابات مدعومة بتحليل عميق 🔬</footer>
+</div>
+
+<script>
+    // الأسئلة مع بيانات متكاملة (نص، رسم بياني، خيارات، الإجابة الصحيحة (A,B,C,D)، تحليل)
+    const questionsData = [
+        { // 1 - مقارنة قوى تشتت الهالوجينات + رسم منحنى غليان المجموعة 17
+            text: "في تجربة مختبرية، قام طالب بدراسة العلاقة بين الكتلة المولية ودرجة غليان الهالوجينات (Cl₂, Br₂, I₂). لاحظ أن درجة غليان I₂ أعلى بكثير من Br₂ رغم أن كلاهما جزيئات غير قطبية. ما التفسير الأكثر دقة لهذه الظاهرة؟",
+            figure: "boiling_halogens",  // رسم بياني لدرجات الغليان: Cl₂ (-34°C), Br₂ (59°C), I₂ (184°C)
+            options: ["وجود روابط هيدروجينية بين جزيئات اليود", "زيادة قوى التشتت (لندن) بسبب زيادة عدد الإلكترونات وحجم السحابة الإلكترونية", "تشكل ثنائيات أقطاب دائمة في I₂", "ازدياد قوى ثنائي القطب المؤقتة نتيجة قطبية عالية"],
+            correct: "B",
+            explanation: "جزيئات I₂ غير قطبية، والقوى الوحيدة بينها هي قوى التشتت (لندن). كلما زاد العدد الذري، زاد عدد الإلكترونات، وتزيد قابلية السحابة الإلكترونية للاستقطاب، مما يزيد قوى التشتت وبالتالي ارتفاع درجة الغليان."
+        },
+        { // 2 - الرابطة الهيدروجينية ودرجة الغليان (رسم الشكل 6-3)
+            text: "يوضح الشكل درجات غليان هيدريدات المجموعات 14-17. بينما تتزايد درجات غليان CH₄ → SiH₄ → GeH₄ → SnH₄ بشكل مطرد، نجد أن NH₃ يغلي عند -33.34°C بينما PH₃ يغلي عند -87.7°C. ما السبب الجزيئي لارتفاع غير متوقع لدرجة غليان NH₃؟",
+            figure: "hydride_bp", // منحنى المجموعة 15
+            options: ["NH₃ له كتلة مولية أكبر من PH₃", "وجود تجاذبات ثنائية قطب ثنائي قطب قوية فقط في NH₃", "تشكل روابط هيدروجينية بين ذرات النيتروجين والهيدروجين في NH₃", "زيادة قوى فان دير فالس بسبب الشكل الهندسي"],
+            correct: "C",
+            explanation: "NH₃ يمتلك ذرة N عالية الكهروسالبية مرتبطة بـ H، مما يسمح بتكوين روابط هيدروجينية N-H···N وهي أقوى من قوى ثنائي القطب العادية، مما يرفع درجة الغليان رغم الكتلة المولية الأقل مقارنة بـ PH₃."
+        },
+        { // 3 - أنواع القوى بين الجزيئات (مثال HBr و H₂S)
+            text: "في مختبر الكيمياء، خلط طالب أبخرة HBr و H₂S معاً. كلا المركبين قطبيان. ما أنواع القوى بين الجزيئية التي تنشأ بين جزيئات HBr و H₂S في الطور المكثف؟",
+            figure: null,
+            options: ["قوى تشتت فقط", "قوى تشتت وثنائيات أقطاب (Dipole-Dipole)", "روابط هيدروجينية فقط", "قوى أيونية مؤقتة"],
+            correct: "B",
+            explanation: "HBr و H₂S مركبان قطبيان (عزم ثنائي قطب)، وبالتالي تتواجد بينهما قوى ثنائي القطب – ثنائي القطب إضافة إلى قوى التشتت (لندن) الموجودة دائماً بين جميع الجزيئات."
+        },
+        { // 4 - التوتر السطحي وتماسك/تلاصق (شكل أنبوب شعري)
+            text: "في تجربة ظواهر السطح، تم غمس أنبوبين شعريين: الأول في الماء والثاني في الزئبق. لوحظ تقعر سطح الماء وارتفاعه، بينما كان سطح الزئبق محدباً ومستواه أقل. أي العبارات التالية تشرح ذلك أفضل شرح؟",
+            figure: "capillary", // رسم توضيحي أنبوب شعري ماء concave / زئبق convex
+            options: ["قوى التماسك بين جزيئات الماء أكبر من قوى التلاصق مع الزجاج", "قوى التلاصق (بين الماء والزجاج) أكبر من قوى التماسك للماء؛ أما الزئبق فتماسكه أكبر من تلاصقه", "التوتر السطحي للماء أكبر من الزئبق دائماً", "الزئبق لا يخضع لقوى فان دير فالس"],
+            correct: "B",
+            explanation: "عندما تكون قوى التلاصق (Adhesion) بين السائل والجدار أكبر من قوى التماسك (Cohesion) يرتفع السائل ويتقعر سطحه (ماء). أما إذا كانت قوى التماسك أكبر (زئبق) ينخفض السائل ويتحدب السطح."
+        },
+        { // 5 - المواد الصلبة البلورية (تصنيف الخصائص)
+            text: "قام فريق بحث بتحليل ثلاث مواد صلبة بلورية: X شديد الصلابة، درجة انصهار عالية جداً، لا يوصل التيار الكهربائي. Y لامع، قابل للطرق، ممتاز التوصيل. Z هش، يذوب في الماء موصلاً تياراً كهربائياً. التصنيف الصحيح هو:",
+            figure: null,
+            options: ["X: تساهمية شبكية، Y: فلزية، Z: أيونية", "X: أيونية، Y: فلزية، Z: جزيئية", "X: جزيئية، Y: تساهمية، Z: فلزية", "X: تساهمية شبكية، Y: أيونية، Z: فلزية"],
+            correct: "A",
+            explanation: "المواد التساهمية الشبكية (كالألماس) صلبة جدا، ارتفاع الانصهار، رديئة التوصيل. الفلزات: لامعة، قابلة للطرق، موصلة. الأيونية (NaCl): هشة، تذوب في الماء وتعطي أيونات موصلة."
+        },
+        { // 6 - النسبة المئوية الكتلية (مثال مشابه 6-5)
+            text: "محلل كيميائي عالج خليطاً كتلته 4.80 g من K₂S و KCl، فوجد أن كتلة البوتاسيوم (K) في الخليط تساوي 2.55 g. احسب النسبة المئوية الكتلية لكبريتيد البوتاسيوم (K₂S) في الخليط. (الكتل الذرية: K=39.1, S=32.07, Cl=35.45)",
+            figure: null,
+            options: ["33.2%", "28.6%", "44.8%", "19.4%"],
+            correct: "B",
+            explanation: "باستخدام المعادلات: لنفرض m(K₂S)=x, m(KCl)=y → x+y=4.80g; كتلة البوتاسيوم من K₂S = (2*39.1/110.27)*x ≈0.709x; من KCl = (39.1/74.55)*y≈0.5245y; 0.709x+0.5245y=2.55 بحل الجملة: x≈1.374g, y≈3.426g, النسبة = 1.374/4.80*100=28.63% ≈28.6%"
+        },
+        { // 7 - قانون هنري والضغط (مشروبات غازية)
+            text: "تحتوي زجاجة مشروب غازي على CO₂ ذائب تحت ضغط 4.0 atm عند 25°C، وكانت ذائبية الغاز 0.15 mol/L عند هذا الضغط. حسب قانون هنري، ما ذائبية CO₂ عندما تفتح الزجاجة ويتساوى الضغط مع الضغط الجوي (1.0 atm) عند نفس الدرجة؟",
+            figure: null,
+            options: ["0.0375 mol/L", "0.6 mol/L", "0.15 mol/L", "0.075 mol/L"],
+            correct: "A",
+            explanation: "قانون هنري: S₁/P₁ = S₂/P₂ → (0.15 mol/L)/(4 atm) = S₂/(1 atm) → S₂ = 0.15/4 = 0.0375 mol/L. انخفاض الضغط يقلل الذائبية."
+        },
+        { // 8 - الخواص الجامعة: انخفاض درجة التجمد (EG كما في مثال 6-8)
+            text: "في فصل الشتاء، أضاف فني سيارة 550 g من الإيثيلين جلايكول (M=62.07 g/mol) إلى 3.00 kg ماء في ردياتير السيارة. احسب درجة التجمد الجديدة للمحلول (Kf للماء = 1.86 °C/m).",
+            figure: null,
+            options: ["-2.75°C", "-5.50°C", "-4.12°C", "-8.24°C"],
+            correct: "B",
+            explanation: "عدد المولات = 550/62.07 ≈ 8.86 mol; المولالية = 8.86/3.00 = 2.953 m; ΔTf = 1.86 × 2.953 ≈ 5.49°C؛ درجة التجمد = 0 - 5.49 ≈ -5.50°C."
+        },
+        { // 9 - المحاليل فوق المشبعة وتحليل حركي (قصة مخبرية)
+            text: "قام طالب بتحضير محلول فوق مشبع من ثيوكبريتات الصوديوم عن طريق تسخين المحلول ثم تبريده ببطء. أضاف بلورة صغيرة من المذاب، فتبلور المحلول بالكامل فجأة. أي العبارات التالية تشرح هذه الظاهرة بشكل صحيح؟",
+            figure: "supersat_diagram", // رسم توضيحي لبلورة ونucleation
+            options: ["المحلول فوق المشبع غير مستقر ديناميكياً، وإضافة نواة تبلور توفر سطحاً لبدء التبلور مما يؤدي إلى ترسيب المذاب الزائد", "ارتفاع درجة الحرارة يزيد الذائبية باستمرار، لذلك تترسب البلورات", "المحلول فوق المشبع يكون في حالة توازن مع المذاب الصلب، وإضافة البلورة تسبب تفاعل كيميائي", "الحركة البراونية تمنع التبلور، والبلورة توقفها"],
+            correct: "A",
+            explanation: "المحاليل فوق المشبعة تحوي كمية مذاب أكبر من حد الإشباع عند درجة الحرارة، وهي حالة غير مستقرة. إضافة نواة تبلور أو بلورة صغيرة (بذر) يبدأ عملية التبلور بسرعة."
+        },
+        { // 10 - التركيز المولاري من النسبة المئوية (مشابه لتدريب 6-1)
+            text: "محلول تجاري لحمض النيتريك HNO₃ تركيزه 68.0% بالكتلة وكثافته 1.41 g/mL. احسب التركيز المولاري (M) للمحلول. (الكتلة المولية HNO₃ = 63.01 g/mol).",
+            figure: null,
+            options: ["12.4 M", "15.2 M", "9.8 M", "18.0 M"],
+            correct: "B",
+            explanation: "الكتلة لكل 1 لتر = 1.41×1000 = 1410 g; كتلة HNO₃ = 1410×0.68 = 958.8 g; عدد المولات = 958.8/63.01 ≈ 15.22 mol; التركيز المولاري = 15.2 M."
+        }
+    ];
+
+    // دوال لرسم الرسوم البيانية (canvas) لكل شكل مطلوب
+    function drawBoilingHalogens(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        if(!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = 400; canvas.height = 220;
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = "#fef9e6";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.font = "bold 14px 'Segoe UI'";
+        ctx.fillStyle = "#1f5e68";
+        ctx.fillText("درجة الغليان (°C)", 20, 30);
+        ctx.fillText("Cl₂", 80, 180);
+        ctx.fillText("Br₂", 180, 120);
+        ctx.fillText("I₂", 290, 50);
+        // أعمدة
+        ctx.fillStyle = "#3b9e8c";
+        ctx.fillRect(70, 170, 40, 40); // -34 C => height تقريب
+        ctx.fillRect(170, 106, 40, 104); // 59°C
+        ctx.fillRect(280, 30, 40, 180);  // 184°C
+        ctx.fillStyle = "#000";
+        ctx.fillText("-34°C", 70, 200);
+        ctx.fillText("59°C", 175, 100);
+        ctx.fillText("184°C", 288, 25);
+        ctx.fillStyle = "#25635e";
+        ctx.fillText("↑ زيادة قوى التشتت", 130, 210);
+    }
+
+    function drawHydrideBP(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        if(!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = 400; canvas.height = 220;
+        ctx.fillStyle = "#fcf9ed";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = "#2f6b47";
+        ctx.font = "12px Arial";
+        ctx.fillText("NH₃", 70, 60);  // -33 C
+        ctx.fillText("PH₃", 150, 135);
+        ctx.fillText("AsH₃", 230, 95);
+        ctx.fillText("SbH₃", 310, 75);
+        ctx.beginPath();
+        ctx.moveTo(50, 170); ctx.lineTo(400,170); ctx.stroke();
+        ctx.fillStyle = "brown";
+        ctx.fillRect(60, 55, 33, 115);
+        ctx.fillRect(142, 120, 33, 50);
+        ctx.fillRect(222, 80, 33, 90);
+        ctx.fillRect(302, 60, 33, 110);
+        ctx.fillStyle = "#1c5f4a";
+        ctx.fillText("رابطة هيدروجينية ترفع النقطة", 120, 200);
+    }
+
+    function drawCapillary(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        if(!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = 400; canvas.height = 180;
+        ctx.fillStyle = "#ebf1f0";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        // أنبوبان
+        ctx.fillStyle = "#b0c4cf";
+        ctx.fillRect(40, 30, 30, 130);
+        ctx.fillRect(250, 30, 30, 130);
+        ctx.fillStyle = "#6abdba";
+        // ماء مقعر
+        ctx.beginPath();
+        ctx.moveTo(40, 95);
+        ctx.quadraticCurveTo(55, 80, 70, 95);
+        ctx.fill();
+        ctx.fillStyle = "#207d6b";
+        ctx.fillText("ماء (مقعر)", 45, 75);
+        // زئبق محدب
+        ctx.fillStyle = "#808080";
+        ctx.beginPath();
+        ctx.moveTo(250, 130);
+        ctx.quadraticCurveTo(265, 145, 280, 130);
+        ctx.fill();
+        ctx.fillStyle = "#5a5a5a";
+        ctx.fillText("زئبق (محدب)", 255, 155);
+        ctx.fillStyle = "#3b605c";
+        ctx.fillText("تماسك < تلاصق", 50, 165);
+        ctx.fillText("تماسك > تلاصق", 265, 172);
+    }
+
+    function drawSupersat(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        if(!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = 400; height = 140;
+        ctx.fillStyle = "#f6f2e2";
+        ctx.fillRect(0,0,canvas.width,100);
+        ctx.fillStyle = "#ccaa77";
+        ctx.fillRect(20,40,30,30);
+        ctx.fillStyle = "#7f5539";
+        ctx.fillText("+ بلورة صغيرة", 60, 65);
+        ctx.fillStyle = "#277c73";
+        ctx.fillText("⬅ محلول فوق مشبع", 20, 25);
+        ctx.fillStyle = "#d98f4a";
+        ctx.fillRect(200,40,40,40);
+        ctx.fillStyle = "#bb6b2e";
+        ctx.fillText("تبلور سريع", 210, 85);
+    }
+
+    // إنتاج واجهة الأسئلة ديناميكياً
+    function renderQuiz() {
+        const container = document.getElementById('quiz-area');
+        container.innerHTML = '';
+        questionsData.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            const qNumber = idx+1;
+            let figureHtml = '';
+            if (q.figure === 'boiling_halogens') {
+                figureHtml = `<div class="figure"><canvas id="fig_hal_${idx}" width="400" height="180" style="max-width:100%; height:auto;"></canvas><div style="font-size:0.8rem;">الشكل 1: تأثير الكتلة المولية على قوى التشتت</div></div>`;
+            } else if (q.figure === 'hydride_bp') {
+                figureHtml = `<div class="figure"><canvas id="fig_hyd_${idx}" width="400" height="180"></canvas><div>الشكل 2: منحنى غليان هيدريدات المجموعة 15</div></div>`;
+            } else if (q.figure === 'capillary') {
+                figureHtml = `<div class="figure"><canvas id="fig_cap_${idx}" width="400" height="160"></canvas><div>التوتر السطحي والخاصية الشعرية</div></div>`;
+            } else if (q.figure === 'supersat_diagram') {
+                figureHtml = `<div class="figure"><canvas id="fig_sup_${idx}" width="400" height="100"></canvas><div>تحفيز التبلور في محلول فوق مشبع</div></div>`;
+            } else {
+                figureHtml = '';
+            }
+            // خيارات
+            let optionsHtml = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, optIdx) => {
+                const l = letters[optIdx];
+                optionsHtml += `<button class="option-btn" data-qidx="${idx}" data-opt="${l}">${l}. ${opt}</button>`;
+            });
+            card.innerHTML = `
+                <div class="question-title"><span>سؤال ${qNumber}</span> 🔬 تحليل متقدم</div>
+                <div class="question-text">${q.text}</div>
+                ${figureHtml}
+                <div class="options" id="options-${idx}">
+                    ${optionsHtml}
+                </div>
+                <div class="feedback" id="fb-${idx}"></div>
+            `;
+            container.appendChild(card);
+        });
+        // بعد إضافة العناصر نرسم الرسوم
+        questionsData.forEach((q, idx) => {
+            if (q.figure === 'boiling_halogens') drawBoilingHalogens(`fig_hal_${idx}`);
+            if (q.figure === 'hydride_bp') drawHydrideBP(`fig_hyd_${idx}`);
+            if (q.figure === 'capillary') drawCapillary(`fig_cap_${idx}`);
+            if (q.figure === 'supersat_diagram') drawSupersat(`fig_sup_${idx}`);
+        });
+        // إضافة مستمعات الأزرار
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const qidx = parseInt(btn.getAttribute('data-qidx'));
+                const selected = btn.getAttribute('data-opt');
+                const correctLetter = questionsData[qidx].correct;
+                const fbDiv = document.getElementById(`fb-${qidx}`);
+                const allBtns = document.querySelectorAll(`#options-${qidx} .option-btn`);
+                // إعادة تعيين التصنيفات القديمة
+                allBtns.forEach(b => {
+                    b.classList.remove('selected-correct', 'selected-wrong');
+                });
+                // تمييز الزر المختار
+                if(selected === correctLetter) {
+                    btn.classList.add('selected-correct');
+                    fbDiv.innerHTML = `<span style="font-weight:bold;">✅ إجابة صحيحة!</span><br> ${questionsData[qidx].explanation}`;
+                    fbDiv.className = "feedback correct-fb";
+                } else {
+                    btn.classList.add('selected-wrong');
+                    // إظهار الزر الصحيح
+                    allBtns.forEach(b => {
+                        if(b.getAttribute('data-opt') === correctLetter) {
+                            b.classList.add('selected-correct');
+                        }
+                    });
+                    fbDiv.innerHTML = `<span style="font-weight:bold;">❌ إجابة خاطئة</span><br> الإجابة الصحيحة: ${correctLetter}. ${questionsData[qidx].explanation}`;
+                    fbDiv.className = "feedback wrong-fb";
+                }
+            });
+        });
+    }
+
+    renderQuiz();
+</script>
+</body>
+</html>
